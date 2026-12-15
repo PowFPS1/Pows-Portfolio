@@ -1,38 +1,29 @@
-import AmbientBackground from "@/components/AmbientBackground";
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Process from "@/components/Process";
+import { ArrowUp } from "lucide-react";
+import Navbar from "@/components/Navbar";
 import Projects from "@/components/Projects";
+import About from "@/components/About";
 import Testimonials from "@/components/Testimonials";
 import Contact from "@/components/Contact";
-
-function Divider() {
-    return (
-        <div className="relative h-px max-w-4xl mx-auto px-4">
-            <div className="h-px bg-gradient-to-r from-transparent via-white/8 to-transparent" />
-        </div>
-    );
-}
+import CodeExamples, { getExamples } from "@/components/CodeExamples";
+import { getClips } from "@/data/work";
 
 export default function Home() {
-    return (
-        <main className="min-h-screen relative">
-            <AmbientBackground />
-            <Hero />
-            <Divider />
-            <About />
-            <Divider />
-            <Process />
-            <Divider />
-            <Projects />
-            <Divider />
-            <Testimonials />
-            <Divider />
-            <Contact />
-
-            <footer className="py-8 text-center text-white/15 text-xs tracking-widest uppercase">
-                © {new Date().getFullYear()} PowFPS1 — All rights reserved
-            </footer>
-        </main>
-    );
+  const examples = getExamples();
+  return (
+    <div id="home">
+      <a className="skip" href="#portfolio">Skip to my work</a>
+      <Navbar hasExamples={examples.length > 0} />
+      <main className="wrap">
+        <Projects clips={getClips()} />
+        <CodeExamples examples={examples} />
+        <About />
+        <Testimonials />
+        <Contact />
+      </main>
+      <footer className="wrap">
+        © {new Date().getFullYear()} PowFPS1
+        <a href="#home">Back to top <ArrowUp size={16} /></a>
+      </footer>
+    </div>
+  );
 }

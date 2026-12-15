@@ -1,117 +1,93 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef, useState } from "react";
+import Image from "next/image";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Play, X } from "lucide-react";
+import type { Clip } from "@/data/work";
 
-const projects = [
-    {
-        title: "Parkour System",
-        description: "A highly optimized parkour system.",
-        tech: ["Raycasting", "State Machines", "Vector Math"],
-        videoId: "1078818471",
-        featured: true,
-    },
-    {
-        title: "Advanced Combat System",
-        description: "Lag compensated melee combat system with custom hitboxes.",
-        tech: ["Lag Compensation", "Spatial Query", "OOP"],
-        videoId: "1078820191",
-        featured: false,
-    },
-    {
-        title: "Advanced Basketball System",
-        description: "Modular basketball system.",
-        tech: ["Projectile Physics", "Arc Math", "Replication"],
-        videoId: "1078819888",
-        featured: false,
-    },
-];
+export default function Projects({ clips }: { clips: Clip[] }) {
+  const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const stage = useRef<HTMLDivElement>(null);
+  const active = clips[index];
 
-function VideoCard({ project, index }: { project: typeof projects[0]; index: number }) {
-    return (
-        <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-            className={`group bg-[#0b0b14] border border-white/6 hover:border-white/20 transition-all duration-300 rounded-xl overflow-hidden ${
-                project.featured ? "sm:col-span-2 lg:col-span-2 sm:row-span-2" : ""
-            }`}
-        >
-            {/* On desktop the featured card uses row-span-2, so we make the iframe fill it.
-                On mobile everything is just a normal aspect-video + info below. */}
+  function select(next: number, play = false) {
+    setIndex((next + clips.length) % clips.length);
+    setFailed(false);
+    setPlaying(play);
+    if (play && stage.current && stage.current.getBoundingClientRect().top < 0) {
+      stage.current.scrollIntoView({ block: "center" });
+    }
+  }
 
-            {/* Mobile layout: video + info strip below */}
-            <div className="sm:hidden">
-                <div className="aspect-video w-full bg-black relative overflow-hidden">
-                    <iframe
-                        src={`https://player.vimeo.com/video/${project.videoId}?badge=0&autopause=0&player_id=0&app_id=58479&background=1&autoplay=1&loop=1&byline=0&title=0`}
-                        className="absolute inset-0 w-full h-full"
-                        frameBorder="0"
-                        allow="autoplay; fullscreen; picture-in-picture; clipboard-write"
-                        title={project.title}
-                    />
-                </div>
-                <div className="px-4 py-4 border-t border-white/10">
-                    <h3 className="text-base font-bold text-white mb-1">{project.title}</h3>
-                    <p className="text-gray-400 text-xs mb-3 leading-relaxed">{project.description}</p>
-                    <div className="flex gap-1.5 flex-wrap">
-                        {project.tech.map(t => (
-                            <span key={t} className="text-[11px] bg-white/10 text-white/80 px-2.5 py-1 rounded-full border border-white/10">
-                                {t}
-                            </span>
-                        ))}
-                    </div>
-                </div>
-            </div>
+  function preview(next: number) {
+    if (!playing && next !== index) select(next);
+  }
 
-            {/* Desktop layout: iframe fills card, info on hover overlay */}
-            <div className="hidden sm:block relative w-full h-full min-h-[200px]">
-                <iframe
-                    src={`https://player.vimeo.com/video/${project.videoId}?badge=0&autopause=0&player_id=0&app_id=58479&background=1&autoplay=1&loop=1&byline=0&title=0`}
-                    className="absolute inset-0 w-full h-full"
-                    frameBorder="0"
-                    allow="autoplay; fullscreen; picture-in-picture; clipboard-write"
-                    title={project.title}
-                />
-                <div className="absolute inset-0 pointer-events-none bg-black/10" />
-                {/* Hover overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 pointer-events-none">
-                    <h3 className="text-xl sm:text-2xl font-bold mb-1">{project.title}</h3>
-                    <p className="text-gray-300 text-sm mb-3 line-clamp-2">{project.description}</p>
-                    <div className="flex gap-2 flex-wrap">
-                        {project.tech.map(t => (
-                            <span key={t} className="text-xs bg-white/10 text-white px-2 py-1 rounded border border-white/10">
-                                {t}
-                            </span>
-                        ))}
-                    </div>
-                </div>
-            </div>
-        </motion.div>
-    );
-}
-
-export default function Projects() {
-    return (
-        <section id="portfolio" className="py-16 sm:py-20 px-4">
-            <div className="max-w-7xl mx-auto">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="text-center mb-10 sm:mb-16"
-                >
-                    <span className="text-xs tracking-widest text-white/30 uppercase mb-3 block">My Work</span>
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-fugaz text-white text-glow">
-                        Featured Systems
-                    </h2>
-                </motion.div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 sm:auto-rows-[280px] gap-4 sm:gap-6">
-                    {projects.map((project, index) => (
-                        <VideoCard key={index} project={project} index={index} />
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
+  return (
+    <section id="portfolio" aria-labelledby="work-title">
+      <div className="work-heading">
+        <h1 id="work-title">Featured <em>work</em></h1>
+        <div className="browse">
+          <button aria-label="Previous clip" onClick={() => select(index - 1)}><ArrowLeft /></button>
+          <button aria-label="Next clip" onClick={() => select(index + 1)}><ArrowRight /></button>
+        </div>
+      </div>
+      <div className="showcase">
+        <div ref={stage} className="stage" onKeyDown={event => {
+          if (event.key === "Escape") setPlaying(false);
+        }}>
+          {!playing ? (
+            <button className="poster" aria-label={`Play ${active.title}`} onClick={() => select(index, true)}>
+              {clips.map((clip, position) => (
+                <Image key={clip.name} src={clip.image} data-clip={clip.name} data-active={position === index}
+                  fill alt="" unoptimized loading="eager" fetchPriority={position === 0 ? "high" : "low"} />
+              ))}
+              <span className="watch">
+                <span className="play"><Play size={19} fill="currentColor" /></span>
+                <span aria-live="polite">{active.title}</span>
+                <span className="duration">{active.length}</span>
+              </span>
+            </button>
+          ) : (
+            <>
+              {active.video && !failed ? (
+                <video key={active.name} src={active.video} aria-label={active.title} poster={active.image}
+                  autoPlay playsInline controls onError={() => setFailed(true)} />
+              ) : (
+                <iframe key={active.name} title={active.title}
+                  src={`https://player.vimeo.com/video/${active.vimeo}?autoplay=1&dnt=1&title=0&byline=0&portrait=0`}
+                  allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
+              )}
+              <div className="player-actions">
+                {(!active.video || failed) && (
+                  <a href={`https://vimeo.com/${active.vimeo}`} target="_blank" rel="noopener noreferrer">
+                    Open on Vimeo <ArrowUpRight size={15} />
+                  </a>
+                )}
+                <button onClick={() => setPlaying(false)}><X size={16} /> Close video</button>
+              </div>
+            </>
+          )}
+        </div>
+        <div className="clips" aria-label="Gameplay clips">
+          {clips.map((clip, position) => (
+            <button key={clip.name} aria-current={position === index ? "true" : undefined}
+              onPointerEnter={event => {
+                if (event.pointerType === "mouse") preview(position);
+              }}
+              onFocus={() => preview(position)}
+              onClick={() => select(position, true)}>
+              <span className="track">
+                <span>{clip.title}</span>
+                <span className="duration">{clip.length}</span>
+              </span>
+              <span className="caption">{clip.description}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }

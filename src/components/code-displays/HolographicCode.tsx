@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
-import { motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionTemplate, useMotionValue, useSpring } from "framer-motion";
 
 const ROTATION_RANGE = 20; // Degrees
 const HALF_ROTATION_RANGE = ROTATION_RANGE / 2;
@@ -77,16 +77,16 @@ export default function HolographicCode() {
 
                     <pre className="overflow-x-auto text-sm font-mono text-gray-300 scrollbar-thin scrollbar-thumb-white/20">
                         <code>
-                            <span className="text-white font-bold">local</span> Players = <span className="text-gray-300">game</span>:<span className="text-white">GetService</span>(<span className="text-gray-500">"Players"</span>)
+                            <span className="text-white font-bold">local</span> Players = <span className="text-gray-300">game</span>:<span className="text-white">GetService</span>(<span className="text-gray-500">&quot;Players&quot;</span>)
                             {"\n\n"}
                             <span className="text-gray-300">Players.PlayerAdded</span>:<span className="text-white">Connect</span>(<span className="text-gray-400 font-bold">function</span>(player)
-                            {"\n"}  <span className="text-white font-bold">local</span> stats = <span className="text-white">Instance.new</span>(<span className="text-gray-500">"Folder"</span>)
-                            {"\n"}  stats.Name = <span className="text-gray-500">"leaderstats"</span>
+                            {"\n"}  <span className="text-white font-bold">local</span> stats = <span className="text-white">Instance.new</span>(<span className="text-gray-500">&quot;Folder&quot;</span>)
+                            {"\n"}  stats.Name = <span className="text-gray-500">&quot;leaderstats&quot;</span>
                             {"\n"}  stats.Parent = player
                             {"\n\n"}
                             {"  "}<span className="text-gray-500 italic">-- Give new players starter cash</span>
-                            {"\n"}  <span className="text-white font-bold">local</span> cash = <span className="text-white">Instance.new</span>(<span className="text-gray-500">"IntValue"</span>)
-                            {"\n"}  cash.Name = <span className="text-gray-500">"Cash"</span>
+                            {"\n"}  <span className="text-white font-bold">local</span> cash = <span className="text-white">Instance.new</span>(<span className="text-gray-500">&quot;IntValue&quot;</span>)
+                            {"\n"}  cash.Name = <span className="text-gray-500">&quot;Cash&quot;</span>
                             {"\n"}  cash.Value = <span className="text-white">100</span>
                             {"\n"}  cash.Parent = stats
                             {"\n"}

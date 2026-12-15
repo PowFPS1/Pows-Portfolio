@@ -28,7 +28,7 @@ export default function RobloxEditor() {
 
         let lineIndex = 0;
         let charIndex = 0;
-        let currentLines = [""];
+        const currentLines = [""];
 
         const interval = setInterval(() => {
             if (lineIndex >= CODE_LINES.length) {
@@ -101,7 +101,7 @@ const SyntaxHighlight = ({ code }: { code: string }) => {
                 if (["game", "workspace", "script", "print", "pcall", "table", "math"].includes(part.trim()))
                     return <span key={i} className="text-[#66ccff]">{part}</span>; // Globals/Services (Blue)
                 if (part.includes("Connect") || part.includes("GetService"))
-                    return <span key={i} className="text-[#fkh6d7c] text-yellow-200">{part}</span>; // Methods (Yellowish)
+                    return <span key={i} className="text-yellow-200">{part}</span>; // Methods (Yellowish)
 
                 return <span key={i} className="text-[#cccccc]">{part}</span>; // Default text
             })}

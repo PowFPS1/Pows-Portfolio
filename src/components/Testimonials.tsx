@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Image from "next/image";
 
 const testimonials = [
@@ -40,53 +37,27 @@ const testimonials = [
     },
 ];
 
-export default function Testimonials() {
-    return (
-        <section id="testimonials" className="py-16 sm:py-28 px-4">
-            <div className="max-w-5xl mx-auto">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="text-center mb-12 sm:mb-16"
-                >
-                    <span className="text-xs tracking-widest text-white/30 uppercase mb-3 block">
-                        Social proof
-                    </span>
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-fugaz text-white text-glow">
-                        Happy Clients
-                    </h2>
-                </motion.div>
+function Review({ review }: { review: (typeof testimonials)[number] }) {
+  return (
+    <figure>
+      <Image src={review.avatar} width={44} height={44} alt="" unoptimized />
+      <figcaption>{review.name}</figcaption>
+      <blockquote>{review.content}</blockquote>
+    </figure>
+  );
+}
 
-                <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4">
-                    {testimonials.map((t, index) => (
-                        <motion.div
-                            key={index}
-                            initial={{ opacity: 0, y: 16 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.4, delay: index * 0.07 }}
-                            className="break-inside-avoid bg-white/[0.03] border border-white/[0.07] rounded-2xl p-5 hover:border-white/12 hover:bg-white/[0.04] transition-all duration-300"
-                        >
-                            <p className="text-gray-400 text-sm leading-relaxed mb-5">
-                                &ldquo;{t.content}&rdquo;
-                            </p>
-                            <div className="flex items-center gap-3">
-                                <div className="w-7 h-7 rounded-full bg-gray-800 overflow-hidden relative flex-shrink-0">
-                                    <Image
-                                        src={t.avatar}
-                                        alt={t.name}
-                                        fill
-                                        sizes="28px"
-                                        className="object-cover"
-                                    />
-                                </div>
-                                <span className="text-xs text-gray-500 font-medium">{t.name}</span>
-                            </div>
-                        </motion.div>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
+export default function Testimonials() {
+  return (
+    <section className="split" id="testimonials">
+      <h2>Client reviews</h2>
+      <div className="reviews">
+        {testimonials.slice(0, 3).map(review => <Review key={review.name} review={review} />)}
+        <details>
+          <summary><span>Read {testimonials.length - 3} more reviews</span><span>Show fewer reviews</span></summary>
+          {testimonials.slice(3).map(review => <Review key={review.name} review={review} />)}
+        </details>
+      </div>
+    </section>
+  );
 }

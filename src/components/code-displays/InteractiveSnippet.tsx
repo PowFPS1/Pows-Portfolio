@@ -16,7 +16,7 @@ export default function InteractiveSnippet() {
 
                 <div className="space-y-2">
                     <div className="group cursor-pointer">
-                        <span className="text-pink-500">local</span> part = Instance.new(<span className="text-green-300">"Part"</span>)
+                        <span className="text-pink-500">local</span> part = Instance.new(<span className="text-green-300">&quot;Part&quot;</span>)
                     </div>
 
                     <div
@@ -24,7 +24,7 @@ export default function InteractiveSnippet() {
                         onMouseEnter={() => setPartColor("#FF0000")}
                         onMouseLeave={() => setPartColor("#808080")}
                     >
-                        part.BrickColor = BrickColor.new(<span className="text-green-300 font-bold group-hover:text-red-500 transition-colors">"Bright red"</span>)
+                        part.BrickColor = BrickColor.new(<span className="text-green-300 font-bold group-hover:text-red-500 transition-colors">&quot;Bright red&quot;</span>)
                     </div>
 
                     <div
